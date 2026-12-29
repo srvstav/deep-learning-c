@@ -221,6 +221,7 @@ int main(void)
 
     }
 
+    int correct = 0;
     printf("\nFINAL PREDICTIONS: \n");
 
     for( int sample = 0; sample < SAMPLES; sample++)
@@ -263,10 +264,12 @@ int main(void)
 
     double output = sigmoid(z3);
 
+    if (isfinite(output) && (output >= 0.5) == (Y[sample] == 1.0)) ++correct;
     printf("%d XOR %d = %.6f\n",
         (int)X[sample][0],
         (int)X[sample][1],
         output);
     }
-return 0; 
+    printf("Correct: %d/%d\n", correct, SAMPLES);
+    return correct == SAMPLES ? 0 : 1;
 }
